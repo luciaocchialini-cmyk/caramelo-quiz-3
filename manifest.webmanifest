@@ -1,0 +1,15 @@
+{
+  "name": "Caramelo Quiz 3",
+  "short_name": "Caramelo Quiz 3",
+  "description": "50 perguntas só de futebol. Da 10 em diante, só para craques.",
+  "lang": "pt-BR",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#ffffff",
+  "icons": [
+    { "src": "icons/caramelo-quiz-3-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icons/caramelo-quiz-3-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}
