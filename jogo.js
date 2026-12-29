@@ -627,7 +627,6 @@ function errado(b, zoeira) {
 
 /* ---------- Festa de quem zera: chute, gol, taça e papel picado (8 s; toque pula) ---------- */
 function festa(fim) {
-  if (matchMedia('(prefers-reduced-motion:reduce)').matches) return fim();
   const f = $('festa'), relogio = [], quando = (g, ms) => relogio.push(setTimeout(g, ms));
   const acaba = () => { relogio.forEach(clearTimeout); f.hidden = true; f.innerHTML = ''; f.onclick = null; fim(); };
   const papel = [...Array(46)].map((_, i) => `<i class="papel" style="left:${(i * 37) % 100}%;background:${['#ffd21f', '#0b9a48', '#2563c9', '#e3342f', '#d98c3b'][i % 5]};animation-delay:${1.9 + (i * 7 % 24) / 10}s;animation-duration:${2.2 + (i % 5) * .35}s"></i>`).join('');
