@@ -95,7 +95,7 @@ textos: {
   'Você sobreviveu a todas as trollagens. O Caramelo já está planejando vingança.': 'You survived every trick. Caramelo is already planning his revenge.',
   'De novo!': 'Again!',
   'Os escudos e as pessoas são desenhos próprios, feitos em homenagem. Nenhum time ou jogador patrocina ou aprova este jogo.': 'The crests and people are our own drawings, made as a tribute. No team or player sponsors or endorses this game.',
-  'Acabou o tempo! O juiz apitou.': 'Time is up! The referee blew the whistle.', 'Toque na bola para começar!': 'Tap the ball to start!', 'Era a hora certa!': 'Perfect timing!', 'Figurinha virada': 'Hidden sticker', 'Bola': 'Ball', 'Erros: {} de {}': 'Misses: {} of {}', 'Decorando…': 'Memorizing…',
+  'Acabou o tempo! O juiz apitou.': 'Time is up! The referee blew the whistle.', 'Toque na bola para começar!': 'Tap the ball to start!', 'É CAMPEÃO!': 'CHAMPION!', 'Toque para pular': 'Tap to skip', 'Ver a festa': 'See the party', 'Era a hora certa!': 'Perfect timing!', 'Figurinha virada': 'Hidden sticker', 'Bola': 'Ball', 'Erros: {} de {}': 'Misses: {} of {}', 'Decorando…': 'Memorizing…',
   'Você fechou o jogo inteiro. O Caramelo quer seu autógrafo.': 'You beat the whole game. Caramelo wants your autograph.',
   'Dia de maldade': 'Mischief day', '8 segundos!': '8 seconds!', 'Acabou o tempo! Até eu, que sou cachorro, respondi.': 'Time is up! Even I answered, and I am a dog.',
   '0,0': '0.0', ',': '.', '?,?': '?.?', 'Parou em {}. {}': 'You stopped at {}. {}', 'Apressadinho!': 'Too eager!', 'Dormiu no ponto!': 'You fell asleep!',

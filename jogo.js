@@ -625,6 +625,25 @@ function errado(b, zoeira) {
   depois(mostra, 2200); // tempo de ler a piada e tentar de novo
 }
 
+/* ---------- Festa de quem zera: chute, gol, taça e papel picado (8 s; toque pula) ---------- */
+function festa(fim) {
+  if (matchMedia('(prefers-reduced-motion:reduce)').matches) return fim();
+  const f = $('festa'), relogio = [], quando = (g, ms) => relogio.push(setTimeout(g, ms));
+  const acaba = () => { relogio.forEach(clearTimeout); f.hidden = true; f.innerHTML = ''; f.onclick = null; fim(); };
+  const papel = [...Array(46)].map((_, i) => `<i class="papel" style="left:${(i * 37) % 100}%;background:${['#ffd21f', '#0b9a48', '#2563c9', '#e3342f', '#d98c3b'][i % 5]};animation-delay:${1.9 + (i * 7 % 24) / 10}s;animation-duration:${2.2 + (i % 5) * .35}s"></i>`).join('');
+  f.innerHTML = `<div class="ato1"><svg class="rede" viewBox="0 0 120 150" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round"><path stroke-width="2" d="M22 32L108 30M20 52L110 50M21 72L110 71M20 92L111 91M21 112L110 113M32 12L30 140M48 11L49 141M64 12L63 140M80 10L81 141M96 11L95 140"/><path stroke-width="8" d="M16 144L18 10L112 8L113 144"/></svg>
+    <img src="caramelo.png" alt=""><span class="chutada">${desenho('bola')}</span></div>
+    <b class="gool">${T`GOOOOL!`}</b>
+    <div class="ato2"><b>${T`É CAMPEÃO!`}</b><span class="taca">${desenho('copa')}</span><img src="caramelo.png" alt="">
+    <div class="craques">${['pele', 'marta', 'ronaldinho', 'messi', 'neymar'].map(n => `<span>${desenho(n)}</span>`).join('')}</div></div>${papel}<small>${T`Toque para pular`}</small>`;
+  f.hidden = false; f.onclick = acaba;
+  [350, 700, 1050].forEach(ms => quando(somTec, ms));
+  quando(() => toca([[160, 60, .12]], 'square'), 1350);
+  quando(() => toca([[523, 523, .1], [659, 659, .1], [784, 784, .3]]), 1950);
+  quando(() => toca([[523, 523, .14], [523, 523, .14], [784, 784, .28], [659, 659, .14], [784, 784, .14], [1046, 1046, .5]]), 3900);
+  quando(acaba, 8200);
+}
+
 function final(modo, acertos, zoeira) {
   tela('fimjogo');
   const venceu = acertos === TOTAL;
@@ -634,7 +653,9 @@ function final(modo, acertos, zoeira) {
   $('titulo').textContent = TITULOS.filter(t => acertos >= t[0]).pop()[1];
   $('denovo').textContent = venceu ? T`Jogar de novo` : T`Voltar à pergunta 1`;
   $('denovo').onclick = () => comeca(modo);
-  if (venceu) toca([[523, 523, .12], [659, 659, .12], [784, 784, .12], [1046, 1046, .35]]);
+  $('defesta').hidden = !venceu;
+  $('defesta').onclick = () => festa(() => {});
+  if (venceu) festa(() => somCerto());
 }
 
 /* ---------- Troca de idioma ---------- */
@@ -690,3 +711,6 @@ tela('menu');
 /* Funciona sem internet quando instalado pelo GitHub Pages */
 if (location.hostname.endsWith('github.io') && 'serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
 }
+
+// Endereço terminado em #festa mostra só a animação, sem contar como vitória
+if (location.hash === '#festa') festa(() => {});

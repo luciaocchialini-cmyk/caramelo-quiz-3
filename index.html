@@ -124,6 +124,35 @@ dl{margin:0}dt{font-size:18px}dd{margin:0 0 12px;font-size:26px;}
 #enfeites{grid-column:1/-1;display:flex;justify-content:center;gap:clamp(20px,7vw,70px);font-size:clamp(44px,13vw,72px);line-height:1}
 #enfeites .des:nth-child(odd){transform:rotate(-9deg)}#enfeites .des:nth-child(even){transform:rotate(8deg)}
 
+/* Festa de quem zera */
+#festa{position:fixed;inset:0;z-index:50;background:#fff;overflow:hidden;cursor:pointer;text-align:center;--l:min(100vw,620px)}#festa[hidden]{display:none}
+#festa .des{width:100%;height:auto;display:block}
+.ato1,.ato2{position:absolute;inset:0;width:var(--l);margin:auto}
+.ato1{border-bottom:12vh solid #58b947;animation:some .3s 3.7s forwards}
+.ato1::before{content:'';position:absolute;inset:auto -100vw -12vh;height:12vh;background:#58b947}
+.ato1 img{position:absolute;bottom:-3vh;left:4%;width:38%;animation:corre 1.3s linear both,chuta .35s 1.3s}
+.rede{position:absolute;right:2%;bottom:-2vh;width:34%;animation:balanca .5s 1.85s 2}
+.chutada{position:absolute;left:43%;bottom:-2vh;width:13%;animation:voa .5s 1.4s ease-out forwards}
+.gool{position:absolute;inset:14% 0 auto;font-size:min(23vw,150px);line-height:1;opacity:0;animation:pula 1.8s 1.95s both}
+.ato2{opacity:0;animation:surge .3s 3.8s forwards}
+.ato2>b{position:absolute;inset:7% 0 auto;font-size:min(15vw,96px);line-height:1;animation:balanca 1s 4s infinite}
+.ato2>img{position:absolute;left:25%;bottom:15vh;width:50%}
+.taca{position:absolute;left:36%;width:28%;bottom:calc(15vh + var(--l)*.35);animation:sobe .8s 4s cubic-bezier(.2,1.6,.5,1) both}
+.craques{position:absolute;inset:auto 2% 0;display:grid;grid-template-columns:repeat(5,1fr);background:#fff;border-top:7px solid #58b947}
+.craques span{animation:salta .5s infinite alternate ease-out}.craques span:nth-child(2n){animation-delay:-.25s}.craques span:nth-child(3n){animation-delay:-.4s}
+.papel{position:absolute;top:-30px;width:13px;height:20px;border:3px solid #000;animation:cai 2.6s linear infinite both}
+#festa small{position:absolute;right:12px;top:10px;font-size:17px}
+@keyframes corre{0%{transform:translate(-130%,0)}20%{transform:translate(-104%,-14%)}40%{transform:translate(-78%,0)}60%{transform:translate(-52%,-14%)}80%{transform:translate(-26%,0)}100%{transform:none}}
+@keyframes chuta{50%{transform:translateX(14%) rotate(12deg)}}
+@keyframes voa{60%{transform:translate(190%,-260%) rotate(300deg)}100%{transform:translate(260%,-170%) rotate(500deg)}}
+@keyframes balanca{25%{transform:rotate(-3deg) scale(1.04)}75%{transform:rotate(3deg)}}
+@keyframes pula{0%{opacity:0;transform:scale(.1) rotate(-20deg)}18%{opacity:1;transform:scale(1.15) rotate(5deg)}30%,85%{opacity:1;transform:rotate(-4deg)}100%{opacity:0;transform:scale(1.5)}}
+@keyframes sobe{0%{transform:translateY(70vh)}}
+@keyframes salta{to{transform:translateY(-22%)}}
+@keyframes cai{to{transform:translateY(calc(100vh + 60px)) rotate(700deg)}}
+@keyframes some{to{opacity:0;visibility:hidden}}
+@keyframes surge{to{opacity:1}}
+
 /* Futebol: edição 3 */
 #cron{height:11px;margin-top:4px;border:3px solid #000;background:#fff}#cron[hidden]{display:none}#cron i{display:block;height:100%;background:#e3342f}
 .campo{position:relative;height:min(46vh,340px);width:100%;border:7px solid var(--borda);background:linear-gradient(#fff 88%,#58b947 88%);overflow:hidden;touch-action:none}
@@ -178,6 +207,7 @@ dl{margin:0}dt{font-size:18px}dd{margin:0 0 12px;font-size:26px;}
 @media(max-height:700px){#cron{height:9px;margin-top:2px;border-width:2px}.arte{font-size:80px}.falta{padding-bottom:52px}}
 @media(max-height:620px){#rs button{min-height:76px}}
 @media(prefers-reduced-motion:reduce){:not(.pista img,.chuva button,.timido){animation:none!important;transition:none!important}}
+@media(max-height:700px){#fimjogo .foto{height:190px;width:auto}}
 </style>
 </head>
 <body>
@@ -259,9 +289,11 @@ dl{margin:0}dt{font-size:18px}dd{margin:0 0 12px;font-size:26px;}
   <p id="zoa"></p>
   <p id="placar"></p>
   <span id="titulo"></span>
-  <div><button class="b grande" id="denovo">Tentar de novo</button><button class="b" id="pmenu">Menu</button></div>
+  <div><button class="b grande" id="denovo">Tentar de novo</button><button class="b" id="defesta" hidden>Ver a festa</button><button class="b" id="pmenu">Menu</button></div>
   <img class="foto" src="caramelo-craque.png" alt="">
 </section>
+
+<div id="festa" hidden></div>
 
 <script src="desenhos.js"></script>
 <script src="perguntas.js"></script>
